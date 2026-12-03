@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How Optical Fibers Carry Light Across Oceans — ZinePress 8-Panel Booklet</title>
+  <style>
+    :root {
+      --paper: #fbf6ec;
+      --card: #fffdf8;
+      --ink: #1c1917;
+      --accent: #ea580c;
+      --secondary: #1d4ed8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Georgia", "Times New Roman", serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 0.9rem 1.5rem;
+      border-bottom: 2px solid var(--ink);
+      background: var(--card);
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; }
+    .brand-mark {
+      background: var(--accent);
+      color: #fff;
+      font-family: ui-monospace, monospace;
+      font-weight: 800;
+      padding: 0.35rem 0.6rem;
+      border: 2px solid var(--ink);
+    }
+    .controls { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+    button {
+      font-family: ui-monospace, monospace;
+      font-size: 0.82rem;
+      padding: 0.45rem 0.85rem;
+      border: 2px solid var(--ink);
+      background: var(--card);
+      color: var(--ink);
+      cursor: pointer;
+      font-weight: 700;
+    }
+    button.primary { background: var(--accent); color: #fff; }
+    button:hover { transform: translate(-1px, -1px); box-shadow: 2px 2px 0 var(--ink); }
+    .workspace { max-width: 1180px; margin: 1.5rem auto; padding: 0 1.25rem; }
+    .sheet-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 2px dashed var(--secondary);
+      background: var(--card);
+      position: relative;
+    }
+    .zine-panel {
+      border: 1px dashed rgba(120,120,120,0.45);
+      padding: 0.9rem;
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--card);
+    }
+    .cover-panel {
+      border: 2px solid var(--accent);
+    }
+    .rotated-180.imposition-on {
+      transform: rotate(180deg);
+    }
+    .panel-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: ui-monospace, monospace;
+      font-size: 0.72rem;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .panel-title {
+      margin: 0.35rem 0;
+      font-size: 1.05rem;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+    .panel-art {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0.4rem 0;
+      border: 1px solid rgba(0,0,0,0.12);
+      overflow: hidden;
+      max-height: 140px;
+      background: var(--paper);
+    }
+    .panel-art img { width: 100%; height: 100%; object-fit: cover; }
+    .panel-body { font-size: 0.8rem; margin: 0; }
+    .reader-view {
+      display: none;
+      max-width: 480px;
+      margin: 1rem auto;
+    }
+    .reader-view.active { display: block; }
+    .sheet-grid.hidden { display: none; }
+    .fold-guide {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border: 2px solid var(--ink);
+      background: var(--card);
+      font-family: ui-monospace, monospace;
+      font-size: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    @media print {
+      @page { size: landscape; margin: 6mm; }
+      .toolbar, .fold-guide, .reader-view { display: none !important; }
+      .sheet-grid { display: grid !important; width: 100%; height: 100vh; }
+      .rotated-180 { transform: rotate(180deg) !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="brand">
+      <span class="brand-mark">ZINEPRESS</span>
+      <div>
+        <strong>How Optical Fibers Carry Light Across Oceans</strong>
+        <div style="font-size:0.78rem;opacity:0.8;">Risograph Print · 8-Panel Single-Sheet Zine · Sample Demo</div>
+      </div>
+    </div>
+    <div class="controls">
+      
+      <button id="btn-toggle-imposition" type="button">Flip Top Row (Print Layout)</button>
+      <button id="btn-toggle-reader" type="button">Single-Page Reader</button>
+      <button id="btn-print" class="primary" type="button">Print Single-Sheet Zine</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section id="sheet-grid" class="sheet-grid">
+      <article class="zine-panel rotated-180 " data-page="5">
+      <div class="panel-top">
+        <span class="panel-kicker">05 · MULTIPLEXING</span>
+        <span class="panel-num">p.5/8</span>
+      </div>
+      <h2 class="panel-title">Rainbows of Data</h2>
+      <div class="panel-art">
+        <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20220%22%3E%3Crect%20width%3D%22300%22%20height%3D%22220%22%20fill%3D%22none%22%2F%3E%3Crect%20x%3D%2242%22%20y%3D%2245%22%20width%3D%22216%22%20height%3D%22125%22%20rx%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%231d4ed8%22%20stroke-width%3D%224%22%20stroke-dasharray%3D%228%206%22%2F%3E%3Cpath%20d%3D%22M42%20135%20L115%2078%20L178%20122%20L258%2062%22%20fill%3D%22none%22%20stroke%3D%22%23ea580c%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%22206%22%20font-family%3D%22monospace%22%20font-size%3D%2211%22%20fill%3D%22%231d4ed8%22%3ERainbows%20of%20Data%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Rainbows of Data" />
+      </div>
+      <p class="panel-body">Wavelength-division multiplexing sends over a hundred distinct laser colors through one hair-thin strand simultaneously.</p>
+    </article>
+<article class="zine-panel rotated-180 " data-page="4">
+      <div class="panel-top">
+        <span class="panel-kicker">04 · SCALE</span>
+        <span class="panel-num">p.4/8</span>
+      </div>
+      <h2 class="panel-title">Subsea Repeaters</h2>
+      <div class="panel-art">
+        <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20220%22%3E%3Crect%20width%3D%22300%22%20height%3D%22220%22%20fill%3D%22none%22%2F%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22120%22%20r%3D%2268%22%20fill%3D%22%23ea580c%22%20opacity%3D%220.22%22%2F%3E%3Cpath%20d%3D%22M20%20175%20Q150%2045%20280%20155%22%20fill%3D%22none%22%20stroke%3D%22%231d4ed8%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20cx%3D%22205%22%20cy%3D%2295%22%20r%3D%2218%22%20fill%3D%22%23ea580c%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%22206%22%20font-family%3D%22monospace%22%20font-size%3D%2211%22%20fill%3D%22%231d4ed8%22%3ESubsea%20Repeaters%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Subsea Repeaters" />
+      </div>
+      <p class="panel-body">Every 60 to 80 kilometers along the ocean floor, erbium-doped optical amplifiers boost faint light directly without turning it back into electricity.</p>
+    </article>
+<article class="zine-panel rotated-180 " data-page="3">
+      <div class="panel-top">
+        <span class="panel-kicker">03 · CORE MECHANIC</span>
+        <span class="panel-num">p.3/8</span>
+      </div>
+      <h2 class="panel-title">Total Internal Reflection</h2>
+      <div class="panel-art">
+        <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20220%22%3E%3Crect%20width%3D%22300%22%20height%3D%22220%22%20fill%3D%22none%22%2F%3E%3Cpolygon%20points%3D%22150%2C28%20248%2C185%2052%2C185%22%20fill%3D%22none%22%20stroke%3D%22%23ea580c%22%20stroke-width%3D%224%22%2F%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22130%22%20r%3D%2234%22%20fill%3D%22%231d4ed8%22%20opacity%3D%220.28%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%22206%22%20font-family%3D%22monospace%22%20font-size%3D%2211%22%20fill%3D%22%231d4ed8%22%3ETotal%20Internal%20Reflection%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Total Internal Reflection" />
+      </div>
+      <p class="panel-body">A glass core surrounded by lower-index cladding traps photons at shallow angles so signals bounce with minimal loss.</p>
+    </article>
+<article class="zine-panel rotated-180 " data-page="2">
+      <div class="panel-top">
+        <span class="panel-kicker">02 · THE SPARK</span>
+        <span class="panel-num">p.2/8</span>
+      </div>
+      <h2 class="panel-title">Why It Matters</h2>
+      <div class="panel-art">
+        <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20220%22%3E%3Crect%20width%3D%22300%22%20height%3D%22220%22%20fill%3D%22none%22%2F%3E%3Crect%20x%3D%2242%22%20y%3D%2245%22%20width%3D%22216%22%20height%3D%22125%22%20rx%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%231d4ed8%22%20stroke-width%3D%224%22%20stroke-dasharray%3D%228%206%22%2F%3E%3Cpath%20d%3D%22M42%20135%20L115%2078%20L178%20122%20L258%2062%22%20fill%3D%22none%22%20stroke%3D%22%23ea580c%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%22206%22%20font-family%3D%22monospace%22%20font-size%3D%2211%22%20fill%3D%22%231d4ed8%22%3EWhy%20It%20Matters%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Why It Matters" />
+      </div>
+      <p class="panel-body">Complex systems become intuitive when compressed into crisp visual diagrams and plain-spoken field notes.</p>
+    </article>
+<article class="zine-panel " data-page="6">
+      <div class="panel-top">
+        <span class="panel-kicker">06 · RESILIENCE</span>
+        <span class="panel-num">p.6/8</span>
+      </div>
+      <h2 class="panel-title">Armored Against Sharks</h2>
+      <div class="panel-art">
+        <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20220%22%3E%3Crect%20width%3D%22300%22%20height%3D%22220%22%20fill%3D%22none%22%2F%3E%3Cpolygon%20points%3D%22150%2C28%20248%2C185%2052%2C185%22%20fill%3D%22none%22%20stroke%3D%22%23ea580c%22%20stroke-width%3D%224%22%2F%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22130%22%20r%3D%2234%22%20fill%3D%22%231d4ed8%22%20opacity%3D%220.28%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%22206%22%20font-family%3D%22monospace%22%20font-size%3D%2211%22%20fill%3D%22%231d4ed8%22%3EArmored%20Against%20Sharks%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Armored Against Sharks" />
+      </div>
+      <p class="panel-body">Near coastlines, cables wear polyethylene insulation, copper power conductors, and galvanized steel armor.</p>
+    </article>
+<article class="zine-panel " data-page="7">
+      <div class="panel-top">
+        <span class="panel-kicker">07 · FIELD CHECK</span>
+        <span class="panel-num">p.7/8</span>
+      </div>
+      <h2 class="panel-title">Try It Yourself</h2>
+      <div class="panel-art">
+        <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20220%22%3E%3Crect%20width%3D%22300%22%20height%3D%22220%22%20fill%3D%22none%22%2F%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22120%22%20r%3D%2268%22%20fill%3D%22%23ea580c%22%20opacity%3D%220.22%22%2F%3E%3Cpath%20d%3D%22M20%20175%20Q150%2045%20280%20155%22%20fill%3D%22none%22%20stroke%3D%22%231d4ed8%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20cx%3D%22205%22%20cy%3D%2295%22%20r%3D%2218%22%20fill%3D%22%23ea580c%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%22206%22%20font-family%3D%22monospace%22%20font-size%3D%2211%22%20fill%3D%22%231d4ed8%22%3ETry%20It%20Yourself%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Try It Yourself" />
+      </div>
+      <p class="panel-body">Shine a laser pointer into a clear stream of water pouring from a bottle — watch the beam curve inside the arc.</p>
+    </article>
+<article class="zine-panel " data-page="8">
+      <div class="panel-top">
+        <span class="panel-kicker">08 · COLOPHON</span>
+        <span class="panel-num">p.8/8</span>
+      </div>
+      <h2 class="panel-title">Fold &amp; Share</h2>
+      <div class="panel-art">
+        <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20220%22%3E%3Crect%20width%3D%22300%22%20height%3D%22220%22%20fill%3D%22none%22%2F%3E%3Crect%20x%3D%2242%22%20y%3D%2245%22%20width%3D%22216%22%20height%3D%22125%22%20rx%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%231d4ed8%22%20stroke-width%3D%224%22%20stroke-dasharray%3D%228%206%22%2F%3E%3Cpath%20d%3D%22M42%20135%20L115%2078%20L178%20122%20L258%2062%22%20fill%3D%22none%22%20stroke%3D%22%23ea580c%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%22206%22%20font-family%3D%22monospace%22%20font-size%3D%2211%22%20fill%3D%22%231d4ed8%22%3EFold%20%26amp%3B%20Share%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Fold &amp; Share" />
+      </div>
+      <p class="panel-body">Printed in Risograph Print style via ZinePress Skill · Powered by Pollinations.ai free models.</p>
+    </article>
+<article class="zine-panel cover-panel" data-page="1">
+      <div class="panel-top">
+        <span class="panel-kicker">POCKET ZINE ISSUE 01</span>
+        <span class="panel-num">p.1/8</span>
+      </div>
+      <h2 class="panel-title">How Optical Fibers Carry Light Across Oceans</h2>
+      <div class="panel-art">
+        <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20220%22%3E%3Crect%20width%3D%22300%22%20height%3D%22220%22%20fill%3D%22none%22%2F%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22120%22%20r%3D%2268%22%20fill%3D%22%23ea580c%22%20opacity%3D%220.22%22%2F%3E%3Cpath%20d%3D%22M20%20175%20Q150%2045%20280%20155%22%20fill%3D%22none%22%20stroke%3D%22%231d4ed8%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20cx%3D%22205%22%20cy%3D%2295%22%20r%3D%2218%22%20fill%3D%22%23ea580c%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%22206%22%20font-family%3D%22monospace%22%20font-size%3D%2211%22%20fill%3D%22%231d4ed8%22%3EHow%20Optical%20Fibers%20Carry%20Light%20Acr%3C%2Ftext%3E%3C%2Fsvg%3E" alt="How Optical Fibers Carry Light Across Oceans" />
+      </div>
+      <p class="panel-body">A single-sheet 8-panel fold-out guide designed to print, cut once, and share anywhere.</p>
+    </article>
+    </section>
+
+    <section id="reader-view" class="reader-view">
+      <div id="reader-slot"></div>
+      <div style="display:flex;justify-content:space-between;margin-top:0.75rem;">
+        <button id="btn-prev" type="button">← Prev Page</button>
+        <span id="reader-status" style="font-family:monospace;align-self:center;">Page 1 / 8</span>
+        <button id="btn-next" type="button">Next Page →</button>
+      </div>
+    </section>
+
+    <aside class="fold-guide">
+      <span><strong>Cut & Fold Guide:</strong> Print Landscape → Fold lengthwise → Fold into quarters → Cut center slit (between panels 3–4 &amp; 6–7) → Collapse into 8-page booklet.</span>
+      <a href="https://pollinations.ai/?ref=badge" target="_blank" rel="noopener">
+        <img src="https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg" alt="Made with pollinations.ai" height="24" />
+      </a>
+    </aside>
+  </main>
+
+  <script>
+    const readingCards = ["<article class=\"zine-panel cover-panel\" data-page=\"1\">\n      <div class=\"panel-top\">\n        <span class=\"panel-kicker\">POCKET ZINE ISSUE 01</span>\n        <span class=\"panel-num\">p.1/8</span>\n      </div>\n      <h2 class=\"panel-title\">How Optical Fibers Carry Light Across Oceans</h2>\n      <div class=\"panel-art\">\n        <img src=\"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20220%22%3E%3Crect%20width%3D%22300%22%20height%3D%22220%22%20fill%3D%22none%22%2F%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22120%22%20r%3D%2268%22%20fill%3D%22%23ea580c%22%20opacity%3D%220.22%22%2F%3E%3Cpath%20d%3D%22M20%20175%20Q150%2045%20280%20155%22%20fill%3D%22none%22%20stroke%3D%22%231d4ed8%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20cx%3D%22205%22%20cy%3D%2295%22%20r%3D%2218%22%20fill%3D%22%23ea580c%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%22206%22%20font-family%3D%22monospace%22%20font-size%3D%2211%22%20fill%3D%22%231d4ed8%22%3EHow%20Optical%20Fibers%20Carry%20Light%20Acr%3C%2Ftext%3E%3C%2Fsvg%3E\" alt=\"How Optical Fibers Carry Light Across Oceans\" />\n      </div>\n      <p class=\"panel-body\">A single-sheet 8-panel fold-out guide designed to print, cut once, and share anywhere.</p>\n    </article>","<article class=\"zine-panel \" data-page=\"2\">\n      <div class=\"panel-top\">\n        <span class=\"panel-kicker\">02 · THE SPARK</span>\n        <span class=\"panel-num\">p.2/8</span>\n      </div>\n      <h2 class=\"panel-title\">Why It Matters</h2>\n      <div class=\"panel-art\">\n        <img src=\"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20220%22%3E%3Crect%20width%3D%22300%22%20height%3D%22220%22%20fill%3D%22none%22%2F%3E%3Crect%20x%3D%2242%22%20y%3D%2245%22%20width%3D%22216%22%20height%3D%22125%22%20rx%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%231d4ed8%22%20stroke-width%3D%224%22%20stroke-dasharray%3D%228%206%22%2F%3E%3Cpath%20d%3D%22M42%20135%20L115%2078%20L178%20122%20L258%2062%22%20fill%3D%22none%22%20stroke%3D%22%23ea580c%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%22206%22%20font-family%3D%22monospace%22%20font-size%3D%2211%22%20fill%3D%22%231d4ed8%22%3EWhy%20It%20Matters%3C%2Ftext%3E%3C%2Fsvg%3E\" alt=\"Why It Matters\" />\n      </div>\n      <p class=\"panel-body\">Complex systems become intuitive when compressed into crisp visual diagrams and plain-spoken field notes.</p>\n    </article>","<article class=\"zine-panel \" data-page=\"3\">\n      <div class=\"panel-top\">\n        <span class=\"panel-kicker\">03 · CORE MECHANIC</span>\n        <span class=\"panel-num\">p.3/8</span>\n      </div>\n      <h2 class=\"panel-title\">Total Internal Reflection</h2>\n      <div class=\"panel-art\">\n        <img src=\"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20220%22%3E%3Crect%20width%3D%22300%22%20height%3D%22220%22%20fill%3D%22none%22%2F%3E%3Cpolygon%20points%3D%22150%2C28%20248%2C185%2052%2C185%22%20fill%3D%22none%22%20stroke%3D%22%23ea580c%22%20stroke-width%3D%224%22%2F%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22130%22%20r%3D%2234%22%20fill%3D%22%231d4ed8%22%20opacity%3D%220.28%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%22206%22%20font-family%3D%22monospace%22%20font-size%3D%2211%22%20fill%3D%22%231d4ed8%22%3ETotal%20Internal%20Reflection%3C%2Ftext%3E%3C%2Fsvg%3E\" alt=\"Total Internal Reflection\" />\n      </div>\n      <p class=\"panel-body\">A glass core surrounded by lower-index cladding traps photons at shallow angles so signals bounce with minimal loss.</p>\n    </article>","<article class=\"zine-panel \" data-page=\"4\">\n      <div class=\"panel-top\">\n        <span class=\"panel-kicker\">04 · SCALE</span>\n        <span class=\"panel-num\">p.4/8</span>\n      </div>\n      <h2 class=\"panel-title\">Subsea Repeaters</h2>\n      <div class=\"panel-art\">\n        <img src=\"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20220%22%3E%3Crect%20width%3D%22300%22%20height%3D%22220%22%20fill%3D%22none%22%2F%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22120%22%20r%3D%2268%22%20fill%3D%22%23ea580c%22%20opacity%3D%220.22%22%2F%3E%3Cpath%20d%3D%22M20%20175%20Q150%2045%20280%20155%22%20fill%3D%22none%22%20stroke%3D%22%231d4ed8%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20cx%3D%22205%22%20cy%3D%2295%22%20r%3D%2218%22%20fill%3D%22%23ea580c%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%22206%22%20font-family%3D%22monospace%22%20font-size%3D%2211%22%20fill%3D%22%231d4ed8%22%3ESubsea%20Repeaters%3C%2Ftext%3E%3C%2Fsvg%3E\" alt=\"Subsea Repeaters\" />\n      </div>\n      <p class=\"panel-body\">Every 60 to 80 kilometers along the ocean floor, erbium-doped optical amplifiers boost faint light directly without turning it back into electricity.</p>\n    </article>","<article class=\"zine-panel \" data-page=\"5\">\n      <div class=\"panel-top\">\n        <span class=\"panel-kicker\">05 · MULTIPLEXING</span>\n        <span class=\"panel-num\">p.5/8</span>\n      </div>\n      <h2 class=\"panel-title\">Rainbows of Data</h2>\n      <div class=\"panel-art\">\n        <img src=\"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20220%22%3E%3Crect%20width%3D%22300%22%20height%3D%22220%22%20fill%3D%22none%22%2F%3E%3Crect%20x%3D%2242%22%20y%3D%2245%22%20width%3D%22216%22%20height%3D%22125%22%20rx%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%231d4ed8%22%20stroke-width%3D%224%22%20stroke-dasharray%3D%228%206%22%2F%3E%3Cpath%20d%3D%22M42%20135%20L115%2078%20L178%20122%20L258%2062%22%20fill%3D%22none%22%20stroke%3D%22%23ea580c%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%22206%22%20font-family%3D%22monospace%22%20font-size%3D%2211%22%20fill%3D%22%231d4ed8%22%3ERainbows%20of%20Data%3C%2Ftext%3E%3C%2Fsvg%3E\" alt=\"Rainbows of Data\" />\n      </div>\n      <p class=\"panel-body\">Wavelength-division multiplexing sends over a hundred distinct laser colors through one hair-thin strand simultaneously.</p>\n    </article>","<article class=\"zine-panel \" data-page=\"6\">\n      <div class=\"panel-top\">\n        <span class=\"panel-kicker\">06 · RESILIENCE</span>\n        <span class=\"panel-num\">p.6/8</span>\n      </div>\n      <h2 class=\"panel-title\">Armored Against Sharks</h2>\n      <div class=\"panel-art\">\n        <img src=\"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20220%22%3E%3Crect%20width%3D%22300%22%20height%3D%22220%22%20fill%3D%22none%22%2F%3E%3Cpolygon%20points%3D%22150%2C28%20248%2C185%2052%2C185%22%20fill%3D%22none%22%20stroke%3D%22%23ea580c%22%20stroke-width%3D%224%22%2F%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22130%22%20r%3D%2234%22%20fill%3D%22%231d4ed8%22%20opacity%3D%220.28%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%22206%22%20font-family%3D%22monospace%22%20font-size%3D%2211%22%20fill%3D%22%231d4ed8%22%3EArmored%20Against%20Sharks%3C%2Ftext%3E%3C%2Fsvg%3E\" alt=\"Armored Against Sharks\" />\n      </div>\n      <p class=\"panel-body\">Near coastlines, cables wear polyethylene insulation, copper power conductors, and galvanized steel armor.</p>\n    </article>","<article class=\"zine-panel \" data-page=\"7\">\n      <div class=\"panel-top\">\n        <span class=\"panel-kicker\">07 · FIELD CHECK</span>\n        <span class=\"panel-num\">p.7/8</span>\n      </div>\n      <h2 class=\"panel-title\">Try It Yourself</h2>\n      <div class=\"panel-art\">\n        <img src=\"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20220%22%3E%3Crect%20width%3D%22300%22%20height%3D%22220%22%20fill%3D%22none%22%2F%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22120%22%20r%3D%2268%22%20fill%3D%22%23ea580c%22%20opacity%3D%220.22%22%2F%3E%3Cpath%20d%3D%22M20%20175%20Q150%2045%20280%20155%22%20fill%3D%22none%22%20stroke%3D%22%231d4ed8%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20cx%3D%22205%22%20cy%3D%2295%22%20r%3D%2218%22%20fill%3D%22%23ea580c%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%22206%22%20font-family%3D%22monospace%22%20font-size%3D%2211%22%20fill%3D%22%231d4ed8%22%3ETry%20It%20Yourself%3C%2Ftext%3E%3C%2Fsvg%3E\" alt=\"Try It Yourself\" />\n      </div>\n      <p class=\"panel-body\">Shine a laser pointer into a clear stream of water pouring from a bottle — watch the beam curve inside the arc.</p>\n    </article>","<article class=\"zine-panel \" data-page=\"8\">\n      <div class=\"panel-top\">\n        <span class=\"panel-kicker\">08 · COLOPHON</span>\n        <span class=\"panel-num\">p.8/8</span>\n      </div>\n      <h2 class=\"panel-title\">Fold &amp; Share</h2>\n      <div class=\"panel-art\">\n        <img src=\"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20220%22%3E%3Crect%20width%3D%22300%22%20height%3D%22220%22%20fill%3D%22none%22%2F%3E%3Crect%20x%3D%2242%22%20y%3D%2245%22%20width%3D%22216%22%20height%3D%22125%22%20rx%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%231d4ed8%22%20stroke-width%3D%224%22%20stroke-dasharray%3D%228%206%22%2F%3E%3Cpath%20d%3D%22M42%20135%20L115%2078%20L178%20122%20L258%2062%22%20fill%3D%22none%22%20stroke%3D%22%23ea580c%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%22206%22%20font-family%3D%22monospace%22%20font-size%3D%2211%22%20fill%3D%22%231d4ed8%22%3EFold%20%26amp%3B%20Share%3C%2Ftext%3E%3C%2Fsvg%3E\" alt=\"Fold &amp; Share\" />\n      </div>\n      <p class=\"panel-body\">Printed in Risograph Print style via ZinePress Skill · Powered by Pollinations.ai free models.</p>\n    </article>"];
+    let pageIdx = 0;
+    let impositionOn = true;
+    let readerActive = false;
+
+    const sheet = document.getElementById("sheet-grid");
+    const reader = document.getElementById("reader-view");
+    const slot = document.getElementById("reader-slot");
+    const status = document.getElementById("reader-status");
+
+    function applyImposition() {
+      document.querySelectorAll(".rotated-180").forEach((el) => {
+        el.classList.toggle("imposition-on", impositionOn);
+      });
+    }
+    applyImposition();
+
+    function renderReader() {
+      slot.innerHTML = readingCards[pageIdx];
+      status.textContent = "Page " + (pageIdx + 1) + " / 8";
+    }
+
+    document.getElementById("btn-toggle-imposition").addEventListener("click", () => {
+      impositionOn = !impositionOn;
+      applyImposition();
+    });
+
+    document.getElementById("btn-toggle-reader").addEventListener("click", (e) => {
+      readerActive = !readerActive;
+      sheet.classList.toggle("hidden", readerActive);
+      reader.classList.toggle("active", readerActive);
+      e.target.textContent = readerActive ? "Show 8-Panel Sheet" : "Single-Page Reader";
+      if (readerActive) renderReader();
+    });
+
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      pageIdx = (pageIdx + 7) % 8;
+      renderReader();
+    });
+
+    document.getElementById("btn-next").addEventListener("click", () => {
+      pageIdx = (pageIdx + 1) % 8;
+      renderReader();
+    });
+
+    document.getElementById("btn-print").addEventListener("click", () => window.print());
+
+    window.addEventListener("keydown", (e) => {
+      if (!readerActive) return;
+      if (e.key === "ArrowRight") { pageIdx = (pageIdx + 1) % 8; renderReader(); }
+      if (e.key === "ArrowLeft") { pageIdx = (pageIdx + 7) % 8; renderReader(); }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "zinepress-skill",
+  "version": "1.0.0",
+  "description": "Agent skill to turn any topic into a printable 8-panel illustrated fold-zine and interactive HTML reader via Pollinations free models.",
+  "type": "module",
+  "bin": {
+    "zinepress": "./scripts/build_zine.mjs"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "pollinations",
+    "agent-skills",
+    "zine",
+    "print",
+    "ai"
+  ],
+  "license": "MIT"
+}
